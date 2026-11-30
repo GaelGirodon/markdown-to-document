@@ -18,7 +18,7 @@ A command-line tool to easily generate HTML documents from Markdown files.
 
 ## Install
 
-Install the CLI globally using NPM ([Node.js](https://nodejs.org/) >= 22):
+Install the CLI globally using NPM ([Node.js](https://nodejs.org/) >= 24):
 
 ```shell
 npm install markdown-to-document -g

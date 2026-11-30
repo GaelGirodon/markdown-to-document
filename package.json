@@ -36,7 +36,7 @@
     "build:assets": "node scripts/build.js",
     "format": "prettier --write \"**/*.{js,json,css}\" --trailing-comma es5",
     "format:check": "prettier --check \"**/*.{js,json,css}\" --trailing-comma es5",
-    "lint": "eslint \"**/*.js\"",
+    "lint": "oxlint",
     "test": "vitest --run",
     "test:ci": "vitest --run --coverage",
     "test:readme": "node scripts/test-readme.js"
@@ -44,13 +44,13 @@
   "dependencies": {
     "chokidar": "^6.0.0",
     "clipboard": "^2.0.11",
-    "commander": "^15.0.0",
+    "commander": "^15.1.0",
     "ejs": "^7.0.2",
     "fast-glob": "^3.3.3",
     "highlight.js": "^11.12.0",
     "markdown-it": "^15.0.3",
     "markdown-it-abbr": "^2.0.0",
-    "markdown-it-anchor": "^10.0.0",
+    "markdown-it-anchor": "^10.1.0",
     "markdown-it-container": "^4.0.0",
     "markdown-it-deflist": "^4.0.0",
     "markdown-it-emoji": "^3.1.0",
@@ -64,20 +64,17 @@
     "web-resource-inliner": "^8.0.0"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@vitest/coverage-v8": "^5.1.0",
-    "clean-css": "^5.3.3",
-    "eslint": "^10.14.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
     "github-markdown-css": "^5.9.0",
-    "globals": "^17.14.0",
-    "prettier": "^3.9.10",
-    "uglify-js": "^3.19.3",
-    "vitest": "^5.1.0"
+    "oxlint": "^1.95.0",
+    "prettier": "^3.10.1",
+    "vitest": "^5.1.2"
   },
   "overrides": {
-    "minimatch": "~11.0.4"
+    "minimatch": "~11.0.9"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=24.0.0"
   }
 }
