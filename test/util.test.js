@@ -11,9 +11,9 @@ describe("randomId", () => {
 
 describe("getHtmlTagText", () => {
   for (const t of [
-    { html: undefined, tag: undefined, text: null },
-    { html: "<body><h1>title</h1></body>", tag: "h2", text: null },
-    { html: "<body><h1>title", tag: "h1", text: null },
+    { html: undefined, tag: undefined, text: undefined },
+    { html: "<body><h1>title</h1></body>", tag: "h2", text: undefined },
+    { html: "<body><h1>title", tag: "h1", text: undefined },
     { html: "<body><h1>title</h1></body>", tag: "h1", text: "title" },
     { html: '<body><h1 class="title">title</h1></body>', tag: "h1", text: "title" },
     { html: "<body><h1>the <em>title</em></h1></body>", tag: "h1", text: "the title" },

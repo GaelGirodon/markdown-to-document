@@ -4,7 +4,7 @@ export default defineConfig({
   test: {
     globalSetup: "test/setup.js",
     restoreMocks: true,
-    testTimeout: 30000,
+    testTimeout: 30_000,
     reporters: [["junit", { outputFile: "test-report.xml" }], ...configDefaults.reporters],
     coverage: {
       include: ["{assets,src}/**/*.js"],

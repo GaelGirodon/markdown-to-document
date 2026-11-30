@@ -29,7 +29,7 @@ export function buildDataPath(path) {
 /**
  * Run the program, and catch Commander output and exit.
  * @param {...string} args Command-line arguments
- * @return {{stdout: string, stderr: string, error?: import("commander").CommanderError}} Command output
+ * @return {Promise<{stdout: string, stderr: string, error?: import("commander").CommanderError}>} Command output
  */
 export async function runCli(...args) {
   let stdout = "";

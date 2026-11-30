@@ -68,7 +68,7 @@ export class Style {
    */
   async init() {
     // Template
-    let layout = await this.loadLayout(this.layout);
+    const layout = await this.loadLayout(this.layout);
     this.template = ejs.compile(this.legacyTemplateToEJS(layout));
 
     // Styles: theme, highlight style and additional features
@@ -124,7 +124,7 @@ export class Style {
       }
     } // else: Local path
     // Predefined layout
-    let layoutPath = paths.join(LAYOUTS_PATH, layout + ".html");
+    let layoutPath = paths.join(LAYOUTS_PATH, `${layout}.html`);
     if (!/^[\w-]+$/.test(layout) || !(await files.isReadable(layoutPath))) {
       // Custom layout
       layoutPath = await this.validate(layout, layout, "layout");
@@ -139,7 +139,7 @@ export class Style {
    */
   async loadTheme(theme) {
     // Predefined theme
-    const themePath = paths.join(THEMES_PATH, theme + ".min.css");
+    const themePath = paths.join(THEMES_PATH, `${theme}.min.css`);
     if (/^[\w-]+$/.test(theme) && (await files.isReadable(themePath))) {
       return themePath;
     } // else
@@ -154,7 +154,7 @@ export class Style {
    */
   async loadHighlightStyle(style) {
     // Predefined highlight style
-    let stylePath = paths.join(HLJS_STYLES_PATH, style + ".min.css");
+    let stylePath = paths.join(HLJS_STYLES_PATH, `${style}.min.css`);
     if (!/^(\w+\/)?[\w-]+$/.test(style) || !(await files.isReadable(stylePath))) {
       // Custom highlight style
       stylePath = await this.validate(style, style, "highlight style");

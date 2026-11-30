@@ -18,10 +18,10 @@ const inline = util.promisify(webResourceInliner.html);
 export class Processor {
   /**
    * Construct a Markdown processor.
-   * @param {*} opts Processor options
+   * @param {*} [opts] Processor options
    */
   constructor(opts) {
-    opts = opts || {};
+    opts ??= {};
     this.dest = opts.dest; // Output path
     this.join = opts.join; // Concatenate Markdown files
     this.watch = opts.watch; // Watch Markdown files
@@ -40,18 +40,15 @@ export class Processor {
     if (!src || src.length === 0) {
       throw new Error("Source file(s) are required.");
     }
-    let sources = [];
-    for (const s of src) {
-      // Normalize and trim path
-      const np = s.replace(/\\/g, path.posix.sep).replace(/^['"]+|['"]+$/g, "");
-      // Expand with glob syntax
-      sources.push(...(glob.isDynamicPattern(np) ? (await glob(np)).sort() : [np]));
-    }
-    // Remove duplicates
-    sources = sources
-      .map((s) => path.resolve(s)) // Resolve to an absolute path
-      .filter((s, i, all) => all.indexOf(s) === i);
-    if (!sources || sources.length === 0 || !sources.every((s) => /\.md$/.test(s))) {
+    // Clean and normalize source paths/patterns
+    const rawSources = src.map((s) =>
+      s.replace(/^['"]+|['"]+$/g, "").replace(/\\/g, path.posix.sep)
+    );
+    // Expand glob patterns, and return absolute normalized paths
+    const sources = (await glob(rawSources, { absolute: true }))
+      .map((s) => path.normalize(s))
+      .toSorted();
+    if (!sources || sources.length === 0 || !sources.every((s) => s.endsWith(".md"))) {
       throw new Error("Invalid source file(s) (should be valid .md files).");
     }
     // Check destination path
@@ -74,9 +71,9 @@ export class Processor {
         console.log(`[watch] ${file}`);
         watcher
           .watch(file, { awaitWriteFinish: { stabilityThreshold: 500 } })
-          .on("change", async (path) => {
-            const mergedPath = this.join ? await this.joinFiles(sources) : null;
-            await this.compileFile(mergedPath || path, this.dest).catch((err) => {
+          .on("change", async (changedPath) => {
+            const srcPath = this.join ? await this.joinFiles(sources) : changedPath;
+            await this.compileFile(srcPath, this.dest).catch((err) => {
               throw err;
             });
           });
@@ -122,7 +119,7 @@ export class Processor {
     html = html.replace(/<pre>/g, '<pre class="code-block">');
     // Inline resources
     ({ html } = await this.extensions.exec("preInline", { html }));
-    let options = { fileContent: html, relativeTo: base };
+    const options = { fileContent: html, relativeTo: base };
     if (this.embedMode === "light") {
       Object.assign(options, { images: 16, svgs: 16, scripts: 16 });
     } else if (this.embedMode === "default") {
@@ -152,7 +149,7 @@ export class Processor {
    */
   async joinFiles(src) {
     // Sort input files list
-    src = src.sort((a, b) => {
+    src.sort((a, b) => {
       if (a.includes(b.replace(/(README|index)\.md$/gi, ""))) return 1;
       if (b.includes(a.replace(/(README|index)\.md$/gi, ""))) return -1;
       return a.localeCompare(b);

@@ -21,7 +21,7 @@ export async function setup() {
     return `![${text}](${images[url]})`;
   });
   await fs.mkdir(buildDataPath("img"), { recursive: true });
-  for (let url of Object.keys(images)) {
+  for (const url of Object.keys(images)) {
     const res = await request(url);
     await fs.writeFile(buildDataPath(images[url]), res.body);
   }

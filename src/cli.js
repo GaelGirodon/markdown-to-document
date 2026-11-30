@@ -28,7 +28,7 @@ export function cli() {
     )
     .option("-x, --extension [value...]", "extension scripts")
     .option("-w, --watch", "watch input files and compile on change")
-    .action(async function (path, options) {
+    .action(async (path, options) => {
       const proc = new Processor(options);
       try {
         await proc.process(path);

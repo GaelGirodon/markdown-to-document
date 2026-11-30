@@ -40,7 +40,7 @@ export class Compiler {
    */
   async init() {
     // Import Highlight.js only if necessary
-    const hljs = this.highlightStyle ? (await import("highlight.js")).default : null;
+    const hljs = this.highlightStyle ? (await import("highlight.js")).default : undefined;
 
     // Syntax highlighting function
     const highlight = (str, lang) => {
@@ -68,7 +68,7 @@ export class Compiler {
     };
 
     // Markdown.it instance
-    this.md = MarkdownIt({
+    this.md = new MarkdownIt({
       html: true,
       linkify: true,
       typographer: true,
