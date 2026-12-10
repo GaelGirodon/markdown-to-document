@@ -67,12 +67,9 @@
     "@vitest/coverage-v8": "^5.1.2",
     "esbuild": "^0.28.2",
     "github-markdown-css": "^5.9.0",
-    "oxlint": "^1.95.0",
-    "prettier": "^3.10.1",
+    "oxlint": "^1.97.0",
+    "prettier": "^3.10.2",
     "vitest": "^5.1.2"
-  },
-  "overrides": {
-    "minimatch": "~11.0.9"
   },
   "engines": {
     "node": ">=24.0.0"
